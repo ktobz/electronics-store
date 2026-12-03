@@ -4,9 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ShoppingCart, Info, Star } from 'lucide-react';
 import '../styles/Hero.scss';
 
-import hero1 from '../images/hero-1.png';
-import hero2 from '../images/hero-2.png';
-import hero3 from '../images/hero-3.png';
+import hero1 from '../images/hero-1.webp';
+import hero2 from '../images/hero-2.webp';
+import hero3 from '../images/hero-3.webp';
 
 const slides = [
     {

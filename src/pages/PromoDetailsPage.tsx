@@ -4,9 +4,9 @@ import { ArrowLeft, Star, Shield, Zap, Award, ChevronRight, Play } from 'lucide-
 import { useNavigate } from 'react-router-dom';
 import '../styles/PromoDetailsPage.scss';
 
-import hero1 from '../images/hero-1.png';
-import hero2 from '../images/hero-2.png';
-import hero3 from '../images/hero-3.png';
+import hero1 from '../images/hero-1.webp';
+import hero2 from '../images/hero-2.webp';
+import hero3 from '../images/hero-3.webp';
 
 const features = [
     { icon: <Star size={24} />, title: 'Premium Build', desc: 'Crafted with aerospace-grade materials for unparalleled durability.' },
