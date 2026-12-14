@@ -21,9 +21,15 @@ export async function fetchProducts(): Promise<Product[]> {
     if (!Array.isArray(list) || list.length === 0) return localProducts;
 
     // Confirm the payload matches the curated shape (guards against a
-    // different/legacy backend returning unrelated products).
+    // different/legacy backend returning unrelated products). The curated
+    // catalog always carries `specs`/`overview`; the legacy Express mock does not.
     const first = list[0] as Partial<Product>;
-    if (!first || typeof first.name !== 'string' || typeof first.price !== 'number') {
+    if (
+      !first ||
+      typeof first.name !== 'string' ||
+      typeof first.price !== 'number' ||
+      (!first.specs && !first.overview)
+    ) {
       return localProducts;
     }
     return list as Product[];
