@@ -125,21 +125,22 @@ export default function ProfilePage() {
             </div>
           )}
           {/* Member header */}
-          <section className="overflow-hidden rounded-2xl border border-noir-200/70 bg-white">
-            <div className="h-24 bg-gradient-to-r from-noir-900 via-noir-800 to-noir-900" />
-            <div className="flex flex-col gap-4 px-6 pb-6 sm:flex-row sm:items-end sm:justify-between">
-              <div className="-mt-10 flex items-end gap-4">
+          <section className="rounded-2xl border border-noir-200/70 bg-white p-5 sm:p-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex min-w-0 items-center gap-4">
                 <SmartImage
                   src={user.avatar}
                   alt={user.name}
-                  className="h-20 w-20 rounded-2xl border-4 border-white object-cover shadow-md"
+                  className="h-16 w-16 shrink-0 rounded-2xl object-cover ring-2 ring-gold-200"
                 />
-                <div className="pb-1">
-                  <h1 className="text-xl font-extrabold text-noir-950">{user.name}</h1>
-                  <p className="text-sm text-noir-500">{user.email}</p>
+                <div className="min-w-0">
+                  <h1 className="truncate text-xl font-extrabold text-noir-950 sm:text-2xl">
+                    {user.name}
+                  </h1>
+                  <p className="truncate text-sm text-noir-500">{user.email}</p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-gold-50 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-gold-700 ring-1 ring-gold-400/30 sm:self-auto">
+              <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-gold-50 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-gold-700 ring-1 ring-gold-400/30 sm:self-auto">
                 <Wallet size={13} /> {user.membership}
               </span>
             </div>
