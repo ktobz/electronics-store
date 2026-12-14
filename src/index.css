@@ -1,68 +1,121 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import "tailwindcss";
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+/* ============================================================
+   The Lecman Store — "The Digital Atelier"
+   Design tokens: crisp white, dark charcoal, warm gilt gold
+   ============================================================ */
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@theme {
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
+  /* Warm gilt gold */
+  --color-gold-50: #fdfaf3;
+  --color-gold-100: #faf2e0;
+  --color-gold-200: #f5e4bf;
+  --color-gold-300: #eed29a;
+  --color-gold-400: #e9c176;
+  --color-gold-500: #d9a94f;
+  --color-gold-600: #c59b43;
+  --color-gold-700: #a37a33;
+  --color-gold-800: #7d5c28;
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
+  /* Dark charcoal / noir */
+  --color-noir-50: #f7f7f7;
+  --color-noir-100: #ededed;
+  --color-noir-200: #d9d9d9;
+  --color-noir-300: #b8b8b8;
+  --color-noir-400: #8a8a8a;
+  --color-noir-500: #6b6b6b;
+  --color-noir-600: #525252;
+  --color-noir-700: #3a3a3a;
+  --color-noir-800: #262626;
+  --color-noir-900: #121212;
+  --color-noir-950: #0a0a0a;
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  /* Soft neutrals */
+  --color-mist-50: #fcfcfc;
+  --color-mist-100: #f9f9f9;
+  --color-mist-200: #f4f4f4;
+  --color-mist-300: #ededed;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
     background-color: #ffffff;
+    color: var(--color-noir-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
   }
-  a:hover {
-    color: #747bff;
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--color-noir-900);
   }
-  button {
-    background-color: #f9f9f9;
+
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-noir-950);
   }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out both;
+  }
+  .animate-fade-up {
+    animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-slide-in {
+    animation: slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Slim custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f9f9f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 999px;
+  border: 2px solid #f9f9f9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b8b8;
 }

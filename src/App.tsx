@@ -1,96 +1,42 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { lazy, Suspense } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import FeaturedProducts from './components/FeaturedProducts';
-import Categories from './components/Categories';
-import Footer from './components/Footer';
-import Recommendations from './components/Recommendations';
-import BlogSection from './components/BlogSection';
-import WhatsAppChatbot from './components/WhatsAppChatbot';
-import { StoreProvider } from './context/StoreContext';
-import Toast from './components/Toast';
-import CartDrawer from './components/CartDrawer';
-import './styles/main.scss';
+import { lazy } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Layout } from './components/layout/Layout';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 
+const HomePage = lazy(() => import('./pages/HomePage'));
 const ProductsPage = lazy(() => import('./pages/ProductsPage'));
-const OrderTracking = lazy(() => import('./pages/OrderTracking'));
-const ComparisonPage = lazy(() => import('./pages/ComparisonPage'));
-const LoginPage = lazy(() => import('./pages/LoginPage'));
-const SignupPage = lazy(() => import('./pages/SignupPage'));
-const WishlistPage = lazy(() => import('./pages/WishlistPage'));
-const BlogPage = lazy(() => import('./pages/BlogPage'));
-const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
-const CustomersBoughtPage = lazy(() => import('./pages/CustomersBoughtPage'));
-const ShopByCategoryPage = lazy(() => import('./pages/ShopByCategoryPage'));
-const CategoryPage = lazy(() => import('./pages/CategoryPage'));
-const FAQPage = lazy(() => import('./pages/FAQPage'));
-const ShippingReturnsPage = lazy(() => import('./pages/ShippingReturnsPage'));
-const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
-const PromoDetailsPage = lazy(() => import('./pages/PromoDetailsPage'));
-const TermsOfServicePage = lazy(() => import('./pages/TermsOfServicePage'));
-const AboutUsPage = lazy(() => import('./pages/AboutUsPage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
+const DepartmentsPage = lazy(() => import('./pages/DepartmentsPage'));
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
+const JournalPage = lazy(() => import('./pages/JournalPage'));
+const SearchPage = lazy(() => import('./pages/SearchPage'));
+const CartPage = lazy(() => import('./pages/CartPage'));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
+const OrderTrackingPage = lazy(() => import('./pages/OrderTrackingPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
-const OrdersPage = lazy(() => import('./pages/OrdersPage'));
-const AuthCallback = lazy(() => import('./pages/AuthCallback'));
+const AuthCallbackPage = lazy(() => import('./pages/AuthCallbackPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
-const PageLoader = () => (
-  <div className="page-loader" role="status" aria-label="Loading">
-    <div className="page-loader__spinner" />
-  </div>
-);
-
-function App() {
+export default function App() {
   return (
-    <Router>
-      <StoreProvider>
-        <div className="app">
-          <Toast />
-          <CartDrawer />
-          <Navbar />
-          <main>
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={
-                  <>
-                    <Hero />
-                    <Categories />
-                    <FeaturedProducts />
-                    <Recommendations />
-                  </>
-                } />
-                <Route path="/products" element={<ProductsPage />} />
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/signup" element={<SignupPage />} />
-                <Route path="/wishlist" element={<WishlistPage />} />
-                <Route path="/tracking" element={<OrderTracking />} />
-                <Route path="/compare" element={<ComparisonPage />} />
-                <Route path="/blog" element={<BlogPage />} />
-                <Route path="/blog/:slug" element={<BlogPostPage />} />
-                <Route path="/customers-bought" element={<CustomersBoughtPage />} />
-                <Route path="/shop-by-category" element={<ShopByCategoryPage />} />
-                <Route path="/category/:categoryId" element={<CategoryPage />} />
-                <Route path="/faq" element={<FAQPage />} />
-                <Route path="/shipping-returns" element={<ShippingReturnsPage />} />
-                <Route path="/privacy" element={<PrivacyPolicyPage />} />
-                <Route path="/promo-details" element={<PromoDetailsPage />} />
-                <Route path="/terms" element={<TermsOfServicePage />} />
-                <Route path="/about" element={<AboutUsPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/profile" element={<ProfilePage />} />
-                <Route path="/orders" element={<OrdersPage />} />
-                <Route path="/auth/callback" element={<AuthCallback />} />
-              </Routes>
-            </Suspense>
-          </main>
-          <BlogSection />
-          <Footer />
-          <WhatsAppChatbot />
-        </div>
-      </StoreProvider>
-    </Router>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/products/:id" element={<ProductDetailPage />} />
+            <Route path="/departments" element={<DepartmentsPage />} />
+            <Route path="/journal" element={<JournalPage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/orders/:id" element={<OrderTrackingPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/auth/callback" element={<AuthCallbackPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
-
-export default App;
