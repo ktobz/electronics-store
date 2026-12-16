@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { cartCount, useStore } from '../../store/useStore';
@@ -22,6 +23,21 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Lock body scroll + close on Escape while the mobile menu is open.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
+
   const navClass = ({ isActive }: { isActive: boolean }) =>
     `text-sm font-medium transition-colors ${
       isActive ? 'text-noir-900' : 'text-noir-500 hover:text-noir-900'
@@ -41,6 +57,7 @@ export function Header() {
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full text-noir-700 hover:bg-mist-100 lg:hidden"
             aria-label="Open menu"
+            aria-expanded={open}
             onClick={() => setOpen(true)}
           >
             <Menu size={20} />
@@ -91,51 +108,54 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
-      {open && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="absolute inset-0 bg-noir-950/40 backdrop-blur-sm animate-fade-in"
-            onClick={() => setOpen(false)}
-          />
-          <div className="absolute left-0 top-0 h-full w-72 max-w-[80%] bg-white p-6 shadow-2xl animate-slide-in">
-            <div className="mb-8 flex items-center justify-between">
-              <span className="font-display text-lg font-extrabold tracking-[0.3em] text-noir-950">
-                LECMAN
-              </span>
-              <button
-                type="button"
-                aria-label="Close menu"
-                onClick={() => setOpen(false)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-noir-600 hover:bg-mist-100"
-              >
-                <X size={20} />
-              </button>
+      {/* Mobile drawer — portaled to <body> so the header's backdrop-blur
+          doesn't become the containing block for position:fixed. */}
+      {open &&
+        createPortal(
+          <div className="fixed inset-0 z-[100] lg:hidden">
+            <div
+              className="absolute inset-0 bg-noir-950/40 backdrop-blur-sm animate-fade-in"
+              onClick={() => setOpen(false)}
+            />
+            <div className="absolute left-0 top-0 flex h-full w-72 max-w-[80%] flex-col bg-white p-6 shadow-2xl animate-slide-in">
+              <div className="mb-6 flex shrink-0 items-center justify-between">
+                <span className="font-display text-lg font-extrabold tracking-[0.3em] text-noir-950">
+                  LECMAN
+                </span>
+                <button
+                  type="button"
+                  aria-label="Close menu"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-noir-600 hover:bg-mist-100"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+              <nav className="flex flex-1 flex-col gap-1 overflow-y-auto">
+                {[...links, { to: '/search', label: 'Search' }, { to: '/cart', label: `Cart${count ? ` (${count})` : ''}` }, { to: '/profile', label: 'Profile' }].map(
+                  (l) => (
+                    <NavLink
+                      key={l.to}
+                      to={l.to}
+                      end={l.to === '/'}
+                      onClick={() => setOpen(false)}
+                      className={({ isActive }) =>
+                        `rounded-xl px-3 py-3 text-base font-semibold transition ${
+                          isActive
+                            ? 'bg-gold-50 text-gold-700'
+                            : 'text-noir-700 hover:bg-mist-100'
+                        }`
+                      }
+                    >
+                      {l.label}
+                    </NavLink>
+                  ),
+                )}
+              </nav>
             </div>
-            <nav className="flex flex-col gap-1">
-              {[...links, { to: '/search', label: 'Search' }, { to: '/cart', label: `Cart${count ? ` (${count})` : ''}` }, { to: '/profile', label: 'Profile' }].map(
-                (l) => (
-                  <NavLink
-                    key={l.to}
-                    to={l.to}
-                    end={l.to === '/'}
-                    onClick={() => setOpen(false)}
-                    className={({ isActive }) =>
-                      `rounded-xl px-3 py-3 text-base font-semibold transition ${
-                        isActive
-                          ? 'bg-gold-50 text-gold-700'
-                          : 'text-noir-700 hover:bg-mist-100'
-                      }`
-                    }
-                  >
-                    {l.label}
-                  </NavLink>
-                ),
-              )}
-            </nav>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </header>
   );
 }
